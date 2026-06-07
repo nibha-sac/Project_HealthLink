@@ -1,0 +1,212 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthlink"
+version = "1.0.0"
+description = "An AI-powered health management system that analyzes symptoms, recommends doctors, and schedules appointments using Google Gemini AI and Pinecone RAG technology"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "HealthLink Team", email = "team@healthlink.io"}
+]
+keywords = [
+    "healthcare",
+    "ai",
+    "generative-ai",
+    "gemini",
+    "fastapi",
+    "langchain",
+    "pinecone",
+    "rag",
+    "medical",
+    "symptom-analysis"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Healthcare",
+]
+
+dependencies = [
+    # FastAPI and Server
+    "fastapi==0.109.0",
+    "uvicorn[standard]==0.27.0",
+    "pydantic>=2.7.4",
+    "pydantic-settings==2.1.0",
+    "python-multipart==0.0.6",
+    # LangChain 1.x with Google GenAI integration
+    "langchain>=1.0.0",
+    "langchain-core>=0.3.0",
+    "langchain-text-splitters>=0.3.0",
+    "langchain-google-genai>=3.0.0",
+    # Vector Store
+    "pinecone>=3.0.0",
+    # Database
+    "sqlalchemy==2.0.25",
+    "aiosqlite==0.19.0",
+    # Utilities
+    "python-dotenv==1.0.0",
+    "httpx==0.26.0",
+    "tenacity==8.2.3",
+    # Data Processing
+    "pandas==2.1.4",
+    "numpy==1.26.3",
+    # Streamlit UI
+    "streamlit==1.30.0",
+    "plotly==5.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.4",
+    "pytest-asyncio==0.23.3",
+    "pytest-cov==4.1.0",
+    "black==23.12.0",
+    "flake8==6.1.0",
+    "isort==5.13.2",
+    "mypy==1.7.1",
+    "pylint==3.0.3",
+]
+
+test = [
+    "pytest==7.4.4",
+    "pytest-asyncio==0.23.3",
+    "pytest-cov==4.1.0",
+]
+
+docs = [
+    "mkdocs==1.5.3",
+    "mkdocs-material==9.5.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/programteam-cn/GenAI-Live-Course-Project-7-Smart-Health-Management-System"
+Documentation = "https://github.com/programteam-cn/GenAI-Live-Course-Project-7-Smart-Health-Management-System#readme"
+Repository = "https://github.com/programteam-cn/GenAI-Live-Course-Project-7-Smart-Health-Management-System.git"
+Issues = "https://github.com/programteam-cn/GenAI-Live-Course-Project-7-Smart-Health-Management-System/issues"
+
+[project.scripts]
+healthlink = "main:main"
+
+[tool.setuptools]
+packages = ["agents", "api", "config", "core", "ui", "utils", "tests"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.csv", "*.db"]
+
+[tool.black]
+line-length = 200
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 200
+multi_line_mode = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+skip_gitignore = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = false
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "langchain.*",
+    "langchain_google_genai.*",
+    "langchain_text_splitters.*",
+    "pinecone.*",
+    "streamlit.*",
+    "plotly.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+addopts = "-v --strict-markers --tb=short"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+    "slow: Slow tests",
+]
+
+[tool.coverage.run]
+source = ["agents", "api", "config", "core", "ui", "utils"]
+omit = [
+    "*/tests/*",
+    "*/__init__.py",
+    "*/main.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+precision = 2
+show_missing = true
+
+[tool.pylint.messages_control]
+disable = [
+    "C0103",  # invalid-name
+    "C0114",  # missing-module-docstring
+    "C0115",  # missing-class-docstring
+    "C0116",  # missing-function-docstring
+    "R0913",  # too-many-arguments
+    "W0212",  # protected-access
+]
+
+[tool.pylint.format]
+max-line-length = 200
+
+[tool.pylint.design]
+max-attributes = 10
+max-arguments = 8
